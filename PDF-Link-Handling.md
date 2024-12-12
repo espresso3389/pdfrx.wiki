@@ -1,4 +1,4 @@
-### PDF Link Handling
+# PDF Link Handling
 
 To enable links in PDF file, you should set [PdfViewerParams.linkHandlerParams](https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfViewerParams/linkHandlerParams.html).
 
@@ -10,8 +10,6 @@ linkHandlerParams: PdfLinkHandlerParams(
     // handle URL or Dest
     if (link.url != null) {
       // FIXME: Don't open the link without prompting user to do so or validating the link destination
-      // For more consolidated example, see the following code:
-      // https://github.com/espresso3389/pdfrx/blob/7462532645311754a048c62e62a4a32bf9eae32a/example/viewer/lib/main.dart#L410
       launchUrl(link.url!);
     } else if (link.dest != null) {
       controller.goToDest(link.dest);
@@ -20,9 +18,57 @@ linkHandlerParams: PdfLinkHandlerParams(
 ),
 ```
 
+## Security Considerations on Link Navigation
+
+It's too dangerous to open link URL without prompting user to do so/validating it.
+
+The following fragment is an example code to prompt user to open the URL:
+
+```dart
+Future<bool> shouldOpenUrl(BuildContext context, Uri url) async {
+  final result = await showDialog<bool?>(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) {
+      return AlertDialog(
+        title: const Text('Navigate to URL?'),
+        content: SelectionArea(
+          child: Text.rich(
+            TextSpan(
+              children: [
+                const TextSpan(
+                    text:
+                        'Do you want to navigate to the following location?\n'),
+                TextSpan(
+                  text: url.toString(),
+                  style: const TextStyle(color: Colors.blue),
+                ),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Go'),
+          ),
+        ],
+      );
+    },
+  );
+  return result ?? false;
+}
+```
+
+## PDF Destinations
+
 For PDF destinations, you can use [PdfViewerController.goToDest](https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfViewerController/goToDest.html) to go to the destination. Or you can use [PdfViewerController.calcMatrixForDest](https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfViewerController/calcMatrixForDest.html) to get the matrix for it.
 
-#### Link Appearance
+## Link Appearance
 
 For link appearance, you can change its color using [PdfLinkHandlerParams.linkColor](https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfLinkHandlerParams/linkColor.html).
 
