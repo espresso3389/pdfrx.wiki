@@ -2,9 +2,14 @@ If you want to add page number on each page, you can do that by [PdfViewerParams
 
 ```dart
 pageOverlaysBuilder: (context, pageRect, page) {
-  return Align(
-    alignment: Alignment.bottomCenter,
-    child: Text(page.pageNumber.toString(),
-    style: const TextStyle(color: Colors.red)));33
+  return [
+    Align(
+      alignment: Alignment.bottomCenter,
+      child: Text(
+        page.pageNumber.toString(),
+        style: const TextStyle(color: Colors.red),
+      ),
+    ),
+  ];
 },
 ```
