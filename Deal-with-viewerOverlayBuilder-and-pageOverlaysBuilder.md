@@ -9,8 +9,6 @@ Offset? _offsetInPage;
 viewerOverlayBuilder: (context, size, handleLinkTap) => [
   Positioned.fill(child: GestureDetector(
     onTapDown: (details) {
-      _offsetInPage = null;
-      _pageIndex = null;
       // global position -> in-document position
       final posInDoc = controller.globalToDocument(details.globalPosition);
       if (posInDoc == null) return;
