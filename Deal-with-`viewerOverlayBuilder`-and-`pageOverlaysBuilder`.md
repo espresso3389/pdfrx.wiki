@@ -15,7 +15,7 @@ viewerOverlayBuilder: (context, size, handleLinkTap) => [
       final posInDoc = controller.globalToDocument(details.globalPosition);
       if (posInDoc == null) return;
       // determine which page contains the point (position)
-      final pageIndex = controller.layout.pageLayouts.indexWhere((pageRect) => pageRect.contains(posInDoc ));
+      final pageIndex = controller.layout.pageLayouts.indexWhere((pageRect) => pageRect.contains(posInDoc));
       if (pageIndex < 0) return;
       // in-document position -> in-page offset
       _offsetInPage = posInDoc - controller.layout.pageLayouts[pageIndex].topLeft;
