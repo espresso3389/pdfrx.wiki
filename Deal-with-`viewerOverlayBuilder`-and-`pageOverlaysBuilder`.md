@@ -5,6 +5,7 @@ int? _pageNumber;
 Offset? _offsetInPage;
 
 ...
+
 viewerOverlayBuilder: (context, size, handleLinkTap) => [
   Positioned.fill(child: GestureDetector(
     onTapDown: (details) {
@@ -39,14 +40,14 @@ pageOverlaysBuilder: (context, pageRect, page) {
 },
 ```
 
-On `viewerOverlayBuilder`;
+On [PdfViewerParams.viewerOverlayBuilder](https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfViewerParams/viewerOverlayBuilder.html);
 
-- Convert the global tap position to in-document position
+- Convert the global tap position to in-document position using [PdfViewerController.globalToDocument](https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfViewerController/globalToDocument.html)
   - The in-document position is position in document structure (i.e., page layout in 72-dpi). 
 - Determine which page contains the position
 - Convert the in-document position to the in-page position (just subtract the page's top-left position)
 
-On `pageOverlaysBuilder`,
+On [PdfViewerParams.pageOverlaysBuilder](https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfViewerParams/pageOverlaysBuilder.html),
 
 - `pageRect` is the zoomed page rectangle inside the view
 - To correctly locate the position, it must be zoomed (by `controller.currentZoom`)
