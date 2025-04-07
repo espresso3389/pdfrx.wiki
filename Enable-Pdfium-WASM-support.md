@@ -7,7 +7,7 @@ Add additional [pdfrx_wasm](https://pub.dartlang.org/packages/pdfrx_wasm) to you
 
 ```yaml
 dependencies:
-  pdfrx: ^1.1.19
+  pdfrx: ^1.1.20
   pdfrx_wasm: ^1.1.6
 ```
 
