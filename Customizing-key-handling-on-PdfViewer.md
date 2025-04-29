@@ -23,13 +23,18 @@ And, the other keys are **not handled** and handled by other widgets.
 
 ## Overriding the default implementation
 
-The following fragment illustrates how to disable the default handling for [arrowLeft](https://api.flutter.dev/flutter/services/LogicalKeyboardKey/arrowLeft-constant.html) and [arrowRight](https://api.flutter.dev/flutter/services/LogicalKeyboardKey/arrowRight-constant.html) using [PdfViewerParams.onKey]((https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfViewerParams/onKey.html)):
+The following fragment illustrates how to disable the default handling for [arrowLeft](https://api.flutter.dev/flutter/services/LogicalKeyboardKey/arrowLeft-constant.html) and [arrowRight](https://api.flutter.dev/flutter/services/LogicalKeyboardKey/arrowRight-constant.html) using [PdfViewerParams.onKey](https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfViewerParams/onKey.html):
 
 ```dart
 onKey: (params, key, isRealKeyPress) {
   if (key == LogicalKeyboardKey.arrowLeft || key == LogicalKeyboardKey.arrowRight) {
     // returning false to disable the default logic
     return false;
+  }
+  if (key == LogicalKeyboardKey.space) {
+    // handling the key inside the function and return true to make no other handlers handle it
+    handleSpace();
+    return true;
   }
   // returning null to let the default logic to handle the keys
   return null;
