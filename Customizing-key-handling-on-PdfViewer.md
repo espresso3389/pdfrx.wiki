@@ -27,14 +27,14 @@ The following fragment illustrates how to use [PdfViewerParams.onKey](https://pu
 
 ```dart
 onKey: (params, key, isRealKeyPress) {
+  if (key == LogicalKeyboardKey.space) {
+    // handling the key inside the function
+    handleSpace();
+    return true;
+  }
   if (key == LogicalKeyboardKey.arrowLeft || key == LogicalKeyboardKey.arrowRight) {
     // returning false to disable the default logic
     return false;
-  }
-  if (key == LogicalKeyboardKey.space) {
-    // handling the key inside the function and return true to make no other handlers handle it
-    handleSpace();
-    return true;
   }
   // returning null to let the default logic to handle the keys
   return null;
