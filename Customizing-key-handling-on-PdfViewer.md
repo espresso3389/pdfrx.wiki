@@ -23,7 +23,7 @@ And, the other keys are **not handled** and handled by other widgets.
 
 ## Overriding the default implementation
 
-The following fragment illustrates how to disable the default handling for [arrowLeft](https://api.flutter.dev/flutter/services/LogicalKeyboardKey/arrowLeft-constant.html) and [arrowRight](https://api.flutter.dev/flutter/services/LogicalKeyboardKey/arrowRight-constant.html) using [PdfViewerParams.onKey](https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfViewerParams/onKey.html):
+The following fragment illustrates how to use [PdfViewerParams.onKey](https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfViewerParams/onKey.html):
 
 ```dart
 onKey: (params, key, isRealKeyPress) {
