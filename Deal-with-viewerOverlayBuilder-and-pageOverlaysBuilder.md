@@ -20,8 +20,8 @@ viewerOverlayBuilder: (context, size, handleLinkTap) => [
       _pageNumber = pageIndex + 1;
       setState(() {});
     },
-  )
-),
+  )),
+],
 pageOverlaysBuilder: (context, pageRect, page) {
   return [
     if (_pageNumber == page.pageNumber && _offsetInPage != null)
