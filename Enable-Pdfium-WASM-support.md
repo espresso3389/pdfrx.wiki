@@ -13,7 +13,7 @@ dependencies:
 
 ## Enable Pdfium WASM
 
-You can do it by one of the following options.
+You can do it by either one of the following options:
 
 ### Option 1: Enable Pdfium WASM on index.html
 
