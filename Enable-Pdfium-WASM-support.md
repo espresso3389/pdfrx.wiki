@@ -13,9 +13,9 @@ dependencies:
 
 ## Enable Pdfium WASM
 
-You can do it by either index.html's meta tags or sevaral configurations on your Dart code.
+You can do it by one of the following options.
 
-### Enable Pdfium WASM on index.html
+### Option 1: Enable Pdfium WASM on index.html
 
 Set `pdfrx-pdfium-wasm` to `enabled` and optionally set `pdfium-wasm-module-url` to specify Pdfium WASM module path.
 
@@ -31,7 +31,7 @@ Set `pdfrx-pdfium-wasm` to `enabled` and optionally set `pdfium-wasm-module-url`
 </head>
 ```
 
-### Enable Pdfium WASM on Dart code
+### Option 2: Enable Pdfium WASM on Dart code
 
 Add codes to set [Pdfrx.webRuntimeType](https://pub.dev/documentation/pdfrx/latest/pdfrx/Pdfrx/webRuntimeType.html) and, optionally [Pdfrx.pdfiumWasmModuleUrl](https://pub.dev/documentation/pdfrx/latest/pdfrx/Pdfrx/pdfiumWasmModulesUrl.html). They should be placed before the actual pdfrx use (typically on `main` function).
 
