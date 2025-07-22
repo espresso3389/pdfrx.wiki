@@ -1,3 +1,5 @@
+For text selection API on pdfrx v2.0.X, see [[[2.0.X] Text-Selection]].
+
 [TextSearcher](https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfTextSearcher-class.html) is just a helper class that helps you to implement text searching feature on your app.
 
 The following fragment illustrates the overall usage of the [TextSearcher](https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfTextSearcher-class.html):
