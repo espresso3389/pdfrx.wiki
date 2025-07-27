@@ -66,7 +66,7 @@ There are several functions that helps you to navigate user to the search matche
 - [TextSearcher.goToNextMatch](https://pub.dev/documentation/pdfrx/1.3.5/pdfrx/PdfTextSearcher/goToNextMatch.html) to go to the next match
 - [TextSearcher.goToPrevMatch](https://pub.dev/documentation/pdfrx/1.3.5/pdfrx/PdfTextSearcher/goToPrevMatch.html) to go to the previous match
 
-You can get the search result (even during the search running) in the list of [PdfPageTextRange](https://pub.dev/documentation/pdfrx/1.3.5/pdfrx/PdfPageTextRange-class.html) by [PdfTextSearcher.matches](https://pub.dev/documentation/pdfrx/1.3.5/pdfrx/PdfTextSearcher/matches.html):
+You can get the search result (even during the search running) in the list of [PdfTextRangeWithFragments](https://pub.dev/documentation/pdfrx/1.3.5/pdfrx/PdfTextRangeWithFragments-class.html) by [PdfTextSearcher.matches](https://pub.dev/documentation/pdfrx/1.3.5/pdfrx/PdfTextSearcher/matches.html):
 
 ```dart
 for (final match in textSearcher.matches) {
