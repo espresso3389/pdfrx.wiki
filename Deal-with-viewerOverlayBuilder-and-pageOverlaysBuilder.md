@@ -18,6 +18,8 @@ viewerOverlayBuilder: (context, size, handleLinkTap) => [
       // in-document position -> in-page offset
       _offsetInPage = posInDoc - controller.layout.pageLayouts[pageIndex].topLeft;
       _pageNumber = pageIndex + 1;
+
+      // NOTE: you're hosting PdfViewer inside some StatefulWidget or inside StatefulBuilder
       setState(() {});
     },
   )),
