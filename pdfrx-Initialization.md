@@ -4,7 +4,7 @@ But if you use [PdfDocument](https://pub.dev/documentation/pdfrx/latest/pdfrx/Pd
 
 - Call [pdfrxFlutterInitialize](https://pub.dev/documentation/pdfrx/latest/pdfrx/pdfrxFlutterInitialize.html)
 - Call [pdfrxInitialize](https://pub.dev/documentation/pdfrx/latest/pdfrx/pdfrxInitialize.html)
-- Initialize things by yourself
+- [Initialize things by yourself](https://github.com/espresso3389/pdfrx/wiki/pdfrx-Initialization#initialize-things-by-yourself)
 
 The first one is the recommended and the easiest way to initialize Flutter app.
 
