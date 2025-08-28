@@ -19,5 +19,14 @@ Basically, these initialization functions do the following things:
 - Map PdfDocument [factory/interop functions](https://pub.dev/documentation/pdfrx/latest/pdfrx/PdfrxEntryFunctions-class.html) to actual platform ones
 - Download PDFium binary on-demand ([pdfrxInitialize](https://pub.dev/documentation/pdfrx/latest/pdfrx/pdfrxInitialize.html) only)
 
+## Cache directory
+
+The mechanism to locate cache directory is different between pure Dart apps and Flutter apps:
+
+Type      | Cache 
+----------|--------------------------------
+Pure Dart | the cache directory is obtained using [Directory.systemTemp](https://api.flutter.dev/flutter/dart-io/Directory/systemTemp.html).
+- For Flutter apps, the cache directory is obtained using [path_provider.getTemporaryDirectory](https://pub.dev/documentation/path_provider/latest/path_provider/getTemporaryDirectory.html)
+
 So, it's basically safe to call [pdfrxInitialize](https://github.com/espresso3389/pdfrx/blob/master/packages/pdfrx_engine/lib/src/pdfrx_initialize_dart.dart#L21) on mobile platforms. But please note that the cache directory obtained may be different; [Directory.systemTemp](https://api.flutter.dev/flutter/dart-io/Directory/systemTemp.html) vs. [path_provider.getTemporaryDirectory]
 
