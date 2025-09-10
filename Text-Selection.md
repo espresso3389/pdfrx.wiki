@@ -1,4 +1,4 @@
-**For text selection API on pdfrx v2.1.X, see [[[2.1.X] Text-Selection]].**
+**For text selection API on pdfrx v2.1.X, see [[2.1.X] Text-Selection](https://github.com/espresso3389/pdfrx/blob/master/doc/Text-Selection.md).**
 
 The following fragment uses [PdfViewerParams.enableTextSelection](https://pub.dev/documentation/pdfrx/1.3.5/pdfrx/PdfViewerParams/enableTextSelection.html) to enable text selection feature:
 
