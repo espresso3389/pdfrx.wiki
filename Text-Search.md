@@ -1,4 +1,4 @@
-**For text search API on pdfrx v2.X, see [[[2.1.X] Text-Search]].**
+**For text search API on pdfrx v2.X, see [[2.1.X] Text-Search](https://github.com/espresso3389/pdfrx/blob/master/doc/Text-Search.md).**
 
 [TextSearcher](https://pub.dev/documentation/pdfrx/1.3.5/pdfrx/PdfTextSearcher-class.html) is just a helper class that helps you to implement text searching feature on your app.
 
